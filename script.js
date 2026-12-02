@@ -34,6 +34,19 @@ document.addEventListener('DOMContentLoaded', () => {
 
   words.forEach(word => wordObserver.observe(word));
 
+  // ── DÉFILEMENT CONTINU DES OUTILS ──
+  // L'animation CSS (translateY -50 %) a besoin de deux séries identiques :
+  // la seconde est clonée ici et masquée aux lecteurs d'écran.
+  const toolsCol = document.querySelector('.comp-scroll-col');
+
+  if (toolsCol) {
+    [...toolsCol.children].forEach(card => {
+      const clone = card.cloneNode(true);
+      clone.setAttribute('aria-hidden', 'true');
+      toolsCol.appendChild(clone);
+    });
+  }
+
   // ── BARRE DE PROGRESSION AU SCROLL ──
   const progressBar = document.querySelector('.scroll-progress');
 
