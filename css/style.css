@@ -705,7 +705,7 @@ section {
 
 .profil-str {
   display: flex;
-  align-items: center;
+  align-items: flex-start;
   gap: .5rem;
   font-size: .82rem;
   color: rgba(255, 255, 255, .65);
@@ -717,7 +717,15 @@ section {
   width: 5px;
   height: 5px;
   border-radius: 50%;
+  margin-top: .45em;
   background: #3b82f6;
+}
+
+.profil-str-ex {
+  margin: .2rem 0 0;
+  font-size: .75rem;
+  line-height: 1.5;
+  color: rgba(255, 255, 255, .45);
 }
 
 /* ── OUTILS ── */
