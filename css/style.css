@@ -1363,18 +1363,15 @@ footer {
   background: rgba(168,85,247,.07);
 }
 
-.e5-td-realisation {
-  display: flex;
-  flex-direction: column;
-  gap: .2rem;
-}
-
 .e5-td-realisation strong {
+  display: block;
+  margin-bottom: .2rem;
   color: rgba(255,255,255,.9);
   font-size: .8rem;
 }
 
 .e5-docs {
+  display: block;
   color: rgba(255,255,255,.38);
   font-size: .71rem;
   font-style: italic;
@@ -1409,6 +1406,50 @@ footer {
   color: rgba(255,255,255,.25);
   font-style: italic;
   font-size: .78rem;
+}
+
+/* Focus clavier sur la zone défilante */
+.e5-table-wrap:focus-visible {
+  outline: 2px solid #a855f7;
+  outline-offset: 2px;
+}
+
+/* Indication de défilement (mobile uniquement) */
+.e5-scroll-hint {
+  display: none;
+}
+
+@media (max-width: 768px) {
+  .e5-scroll-hint {
+    display: block;
+    margin-bottom: .5rem;
+    font-size: .72rem;
+    color: rgba(255,255,255,.45);
+    text-align: right;
+  }
+
+  .e5-table {
+    min-width: 720px;
+  }
+
+  /* Colonne « Réalisation » fixe pendant le défilement */
+  .e5-th-realisation,
+  .e5-td-realisation {
+    position: sticky;
+    left: 0;
+    z-index: 1;
+    min-width: 180px;
+    width: 180px;
+    box-shadow: 1px 0 0 rgba(255,255,255,.12);
+  }
+
+  .e5-th-realisation {
+    background: linear-gradient(rgba(168,85,247,.12), rgba(168,85,247,.12)), #000;
+  }
+
+  .e5-td-realisation {
+    background: #0a0a0a;
+  }
 }
 
 /* Bouton téléchargement */
