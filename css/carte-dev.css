@@ -139,6 +139,23 @@ a:hover { color: var(--color-accent-200); }
 }
 .tcard__level-unit { font-size: 9.5px; letter-spacing: .1em; color: var(--color-neutral-400); }
 
+/* En-tête compact quand la carte est étroite (mobile) : sans ça, le jeton
+   </> déborde à droite. Basé sur la largeur de la carte, pas de l'écran. */
+.tcard { container-type: inline-size; }
+@container (max-width: 420px) {
+  .tcard__header { column-gap: 6px; }
+  .tcard__badge { padding: 4px 7px; letter-spacing: .1em; }
+  .tcard__name { font-size: 22px; }
+  .tcard__xp { gap: 5px; }
+  .tcard__xp-bar { width: 28px; }
+  .tcard__level { font-size: 20px; }
+}
+@container (max-width: 325px) {
+  .tcard__badge { font-size: 8.5px; padding: 3px 6px; }
+  .tcard__name { font-size: 19px; }
+  .tcard__xp-bar { display: none; }
+}
+
 /* jetons d'énergie */
 .energy {
   display: inline-flex; align-items: center; justify-content: center;
