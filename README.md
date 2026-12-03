@@ -66,22 +66,38 @@ Je suis **Adelphe Borges-Silva**, technicien informatique en alternance chez **F
 
 ---
 
+## 🧭 Contenu du site
+
+Une seule page avec ancres : **Accueil · Formation · Profil · Outils · Projets · Épreuve E5 · Veille**.
+
+- **Projets** : procédures et comptes rendus en PDF, ouverts depuis chaque carte
+  - TP Linux – Administration Debian (`TP_Debian_Marvel_v2.pdf`)
+  - GLPI – Installation, migration, GLPI Agent et phpMyAdmin (`GLPI_Installation_Migration_GLPI_Agent_phpMyAdmin.pdf`)
+- **Épreuve E5** : tableau de synthèse des réalisations professionnelles (session 2026), téléchargeable en `.xlsx`
+- **CV** : téléchargeable depuis l'accueil (`mon_CV.pdf`)
+
+---
+
 ## 📂 Structure du projet
 
 ```
 portfolio/
-├── index.html            # Page principale (portfolio)
-├── Carte Dev.html        # Carte de dresseur interactive
-├── Pixel Sky.html        # Ciel pixel art animé (prototype)
-├── script.js             # Scripts et interactions
+├── index.html                  # Page principale (portfolio)
+├── Carte Dev.html              # Carte de dresseur interactive
+├── Pixel Sky.html              # Ciel pixel art animé (prototype autonome)
+├── script.js                   # Scripts et interactions de la page principale
 ├── css/
-│   ├── style.css         # Styles de la page principale
-│   └── carte-dev.css     # Styles de la Carte Dev
+│   ├── style.css               # Styles de la page principale
+│   ├── nocturne.css            # Tokens du design system Nocturne (Carte Dev)
+│   └── carte-dev.css           # Styles de la Carte Dev
 ├── js/
-│   ├── image-slot.js     # Web Component drag-drop d'image
-│   └── tweaks-panel.jsx  # Panneau de réglages live (React)
-├── logos/                # Icônes technos et avatar
-├── previews/             # Aperçus des documents PDF
+│   ├── carte-dev.js            # Carte Dev : inclinaison holo, ciel, API GitHub
+│   └── tweaks-panel.jsx        # Panneau de réglages React (utilisé par Pixel Sky)
+├── assets/                     # Avatar de la Carte Dev
+├── logos/                      # Icônes des technologies
+├── previews/                   # Aperçus des documents PDF
+├── *.pdf                       # Procédures, comptes rendus et CV
+├── Epreuve-E5-Tableau_de_synthese.xlsx
 └── README.md
 ```
 
@@ -89,15 +105,26 @@ portfolio/
 
 ## ✨ Carte Dev
 
-Page dédiée inspirée des cartes Pokémon, accessible depuis le menu principal.
+Page dédiée inspirée des cartes Pokémon, accessible depuis le menu principal. Construite sur le design system **Nocturne**, en HTML/CSS/JS statique (sans React ni build).
 
-- **Carte collector** interactive avec effet holographique 3D au survol
-- **Fond Pixel Sky** — ciel animé en pixel art (canvas) avec nuages, étoiles, lune/soleil
-- **Panneaux glassmorphisme** — Contributions GitHub live + section "Ce que j'aime"
-- **Tweaks panel** — bouton ✦ (bas droite) pour régler la palette du ciel, vitesse des nuages, taille des pixels, scanlines CRT, etc.
-- Projets GitHub récupérés en direct via l'API GitHub
+- **Carte collector** avec effet holographique et inclinaison 3D au survol
+- **Attaques** : les 2 derniers dépôts GitHub publics (hors forks), avec langage, description et étoiles
+- **Activité GitHub** : calendrier des contributions des 12 derniers mois, séries en cours et record, nombre de dépôts, étoiles, abonnés et langage principal
+- **Fond Pixel Sky** : ciel animé en pixel art (canvas) avec nuages, étoiles et lune ou soleil ; respecte le réglage « réduire les animations »
+- **Passions** : jeux vidéo, musique, open source
 
-**Palettes disponibles** : Nuit · Aube · Coucher · Midi · Menthe
+Les réglages se font via les constantes en haut de `js/carte-dev.js` :
+
+| Constante | Rôle |
+|---|---|
+| `SKY_PALETTE` | `nocturne` (par défaut) · `night` · `dawn` · `sunset` · `day` · `mint` |
+| `CELESTIAL` | `moon` · `sun` · `none` |
+| `CLOUD_SPEED` / `CLOUD_DENSITY` | Vitesse et nombre de nuages |
+| `PIXEL_SIZE` | Taille d'un pixel du ciel à l'écran |
+| `SCANLINES` | Effet écran CRT |
+| `HOLO` / `TILT` | Intensité holographique et inclinaison max de la carte |
+
+Données externes : [API GitHub](https://docs.github.com/rest) et [github-contributions-api](https://github-contributions-api.jogruber.de) (repli sur une image ghchart si elle ne répond pas).
 
 ---
 
@@ -120,11 +147,11 @@ python3 -m http.server 8000
 | Couche | Technologie |
 |---|---|
 | Structure | HTML5 sémantique |
-| Styles | CSS3 (custom properties, grid, glassmorphism) |
-| Interactivité | React 18 (UMD CDN) + Babel standalone |
+| Styles | CSS3 (custom properties, grid, glassmorphism), design system Nocturne |
+| Interactivité | JavaScript vanilla (React 18 + Babel uniquement pour le prototype Pixel Sky) |
 | Animations | Canvas 2D (pixel sky), CSS 3D transforms |
-| Données | GitHub REST API (repos, stats) |
-| Composants | Web Components (`<image-slot>`) |
+| Données | GitHub REST API, github-contributions-api |
+| Hébergement | GitHub Pages |
 
 Aucune dépendance npm — tout fonctionne sans build step.
 
